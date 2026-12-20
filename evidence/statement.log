@@ -1,0 +1,4 @@
+Checked against Challenge.lean
+Checked against FormalConjectures/ErdosProblems/701.lean (whitespace normalized)
+Upstream file SHA256 7407b0d472bb24173b6d135cc9da9910dfa75db77788ea634ce44931049d9e6f
+Source scan passed. The transitive axiom check runs in Audit.lean.

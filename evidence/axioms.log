@@ -1,0 +1,4 @@
+'Erdos701.erdos_701' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos701.uniform_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos701.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chvatal.auxiliaryKernel_bessel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

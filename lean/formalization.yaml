@@ -1,0 +1,55 @@
+version: v0.4
+project:
+  name: "Erdős Problem 701 (JSP-000571) — a matching argument on the Boolean cube"
+  description: >-
+    A direct upper bound for the centered Walsh kernel on a family of subsets,
+    combined with the Chang–Liu–Liu interior estimate, proves the uniform
+    star bound for finite hereditary families.
+  license: MIT AND Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ['05D05', '68V20']
+sources:
+  - title: "A proof of Chvátal's conjecture via a sharp correlation inequality"
+    authors: [Fan Chang, Hong Liu, Miao Liu]
+    type: paper
+    relationship: formalizes
+    id: https://arxiv.org/abs/2609.19123
+    location: "Theorem 1.1 and Section 3"
+  - title: "FormalConjectures/ErdosProblems/701.lean"
+    authors: [The Formal Conjectures Authors]
+    type: web
+    relationship: formalizes
+    id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/701.lean
+    license: Apache-2.0
+related_formalizations:
+  - title: "Lean formalization of Chvátal's conjecture"
+    id: https://github.com/boonsuan/chvatal/tree/c19ed3aa
+    relationship: "adapted"
+    note: "Adapted MIT-licensed Walsh, Bessel, auxiliary space and kernel modules."
+status:
+  scope: "Full quantified formal-conjectures statement, including a center chosen before any subfamily."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: "Lean v4.35.0, mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679"
+fidelity:
+  divergences: []
+review:
+  status: "Local Lean build, type ascription and transitive axiom check. No external review claimed."
+alignment:
+  namespace: Erdos701
+  statements:
+    - source: Erdős 701
+      lean: Erdos701.erdos_701
+      module: Solution
+      status: proved
+    - source: Centered kernel overlap estimate
+      lean: Erdos701.overlap
+      module: Chvatal.Matching
+      status: proved

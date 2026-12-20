@@ -1,0 +1,3 @@
+Command: lake env leanchecker --fresh Solution
+Lean 4.35.0. Exit status recorded from the successful shell command. No output on stdout or stderr.
+EXIT 0

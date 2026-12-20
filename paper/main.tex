@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{RGB}{25,58,90}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,pdftitle={Matchings on the Boolean cube and the star bound for hereditary families}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\U}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Matchings on the Boolean cube and the\\[4pt] star bound for hereditary families\par}
+\vspace{7pt}
+{\small A Lean 4 proof of Erd\H os Problem 701 \quad $\cdot$ \quad JSP-000571}
+\end{center}
+\begin{abstract}
+We give a direct counting argument from the interior kernel estimate of Chang, Liu and Liu to Chv\'atal's star theorem. Grouping ordered pairs by symmetric difference turns each nonzero displacement into a matching. A single coordinate bounds the contributions of all these matchings after summation. We also use that coordinate to complete any intersecting family to a self-dual increasing family. This yields the uniform choice of star center in the set-theoretic formulation of the problem.
+\end{abstract}
+
+\section{A coordinate chosen in advance}
+
+Write $Q=2^X$ for the Boolean cube of a finite nonempty set $X$ and $N=|Q|$.
+A family $\D\subseteq Q$ is hereditary if every subset of every member lies in $\D$.
+A family $\A$ is intersecting if $a\cap b\ne\varnothing$ for all $a,b\in\A$, including $a=b$.
+Write $\PP_i=\{x\in Q:i\in x\}$. We prove the following theorem of Chang, Liu and Liu~\cite{cll}.
+\begin{theorem}\label{thm}
+For every hereditary $\D$ there exists $i\in X$ such that
+$|\A|\le|\D\cap\PP_i|$ for every intersecting $\A\subseteq\D$.
+\end{theorem}
+Put $\HH=Q\setminus\D$, an increasing family. Choose $i$ to maximize
+\[
+ a_j=|\{x\in\HH:j\notin x\}|\qquad (j\in X).
+\]
+Indeed, $a_j=N/2-|\D|+|\D\cap\PP_j|$, so this maximizes the star size.
+Our choice is fixed before $\A$ is given.
+
+For $x\subseteq X$ let $x^c=X\setminus x$. Call $\B$ self-dual if exactly one of each pair $x,x^c$ belongs to $\B$. For any intersecting $\A$, let $\U$ be its upward closure. Define
+\[
+ \B=\U\ \cup\ \{x\in Q:i\in x,\ x^c\notin\U\}.
+\]
+The two conditions after the union are preserved on passing to supersets.
+No complementary pair lies entirely in $\U$, since that would separate two members of $\A$. If one member of a pair belongs to $\U$, only it is selected. Otherwise the member containing $i$ is selected. Thus $\B$ is increasing, self-dual and contains $\A$.
+
+\newpage
+\section{Counting ordered pairs by their displacement}
+For $q:Q\to\R$, use the Walsh transform
+\[
+ \widehat q(T)=N^{-1}\sum_{x\in Q}q(x)\chi_T(x),
+ \qquad\chi_T(x)=(-1)^{|T\cap x|}.
+\]
+The characters are orthonormal for the uniform measure, as flipping a coordinate in $S\sym T$ cancels the average of $\chi_S\chi_T$ when $S\ne T$. There are $N$ characters. Inversion and Parseval follow.
+
+For the family $\B$ above set $q=\mathbf 1_{\B}-1/2$. Complementation negates $q$, so $\widehat q(\varnothing)=0$. Since $q^2=1/4$, Parseval gives $\sum_T\widehat q(T)^2=1/4$.
+\begin{lemma}\label{upper}
+The interior energy satisfies
+\[
+ E=\sum_{x,y\in\HH}\widehat q(x\sym y)^2 \ \le\ a_i/2.
+\]
+\end{lemma}
+\begin{proof}
+For each $T$ put $L_T=\{x\in\HH:x\sym T\in\HH\}$. Reindexing the inner sum by $T=x\sym y$ gives
+\[
+ E=\sum_{T\in Q}|L_T|\,\widehat q(T)^2.
+\]
+For $T\ne\varnothing$, take any $j\in T$. The involution $x\mapsto x\sym T$ pairs the members of $L_T$ into disjoint pairs, each with exactly one member avoiding $j$. Hence $|L_T|\le 2a_j\le 2a_i$. The term with $T=\varnothing$ vanishes. Summing the remaining terms proves the bound.
+\end{proof}
+
+\begin{lemma}[Interior estimate of Chang, Liu and Liu~\cite{cll}]\label{lower}
+If $\HH$ and $\B$ are increasing and $\B$ is self-dual, then
+\[
+ E\ \ge\ \tfrac12 |\HH\setminus\B|.
+\]
+\end{lemma}
+\begin{proof}
+We give the midpoint case of the kernel estimate in Section 3 of~\cite{cll}. On functions supported on $\HH$, consider the real symmetric matrix
+\[
+ K_{xy}=\widehat q(x\sym y),\qquad x,y\in\HH.
+\]
+For such a function $h$, extended by zero to $Q$, one has for $x\in\HH$
+\[
+ (Kh)(x)=\sum_{y\in Q}\widehat q(x\sym y)h(y)
+ =\sum_{T\in Q}\widehat h(T)q(T)\chi_T(x).
+\]
+Here we used the definition of the transform and $\chi_T(x\sym y)=\chi_T(x)\chi_T(y)$. Thus $h$ is an eigenvector whenever $h\ne0$ and $q$ is constant on its Fourier support.
+\newpage
+For $S\in\HH\setminus\B$ set
+\[
+ u_S(x)=\mathbf 1_{\{S\subseteq x\}},\qquad v_S(x)=\chi_X(x)u_S(x).
+\]
+Both functions are supported on $\HH$ by monotonicity. The Fourier support of $u_S$ lies in $2^S$, since $u_S$ is unchanged by flipping any coordinate outside $S$. No subset of $S$ lies in $\B$. Hence $Ku_S=-u_S/2$.
+Multiplication by $\chi_X$ complements the Fourier indices. Thus the Fourier support of $v_S$ consists of supersets of $S^c$. Since $S^c\in\B$, we get $Kv_S=v_S/2$.
+
+Ordering the sets $S$ by increasing size makes the square evaluation matrix of the $u_S$ on these same sets triangular with diagonal $1$. The $u_S$ are independent, and multiplying by $\chi_X$ preserves independence. The two eigenspaces are orthogonal. Orthonormalizing separately gives $2|\HH\setminus\B|$ orthonormal eigenvectors with squared eigenvalue $1/4$. Bessel's inequality applied to the columns of $K$ yields
+\[
+ E=\sum_{y\in\HH}\|K e_y\|_2^2
+ \ \ge\ \sum_{w}\sum_{y\in\HH}|\langle w, K e_y\rangle|^2
+ =\sum_w\|K w\|_2^2
+ =\tfrac12|\HH\setminus\B|,
+\]
+where $w$ runs over these eigenvectors and $e_y$ denotes a coordinate vector.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Combining the two bounds yields $|\HH\setminus\B|\le a_i=|\HH\setminus\PP_i|$. For any family $\mathcal C$ of size $N/2$,
+\[
+ |\HH\setminus\mathcal C|=N/2-|\D|+|\D\cap\mathcal C|.
+\]
+Apply this identity to $\B$ and $\PP_i$. We obtain
+$|\A|\le|\D\cap\B|\le|\D\cap\PP_i|$, as required.
+\end{proof}
+\paragraph{Formal correspondence.}
+The Lean proof uses \code{anchored\_extension} for the completion,
+\code{pairs\_bound} and \code{pair\_sum} for Lemma~\ref{upper}, and the imported
+\code{auxiliaryKernel\_bessel\_bound} at $t=1/2$ for Lemma~\ref{lower}.
+The theorem \code{uniform\_cut} selects the coordinate. The final declaration
+\code{Erdos701.erdos\_701} transports the cardinalities along the equivalence of finite subsets and sets on $X$.
+\begin{thebibliography}{2}\small
+\bibitem{cll} F. Chang, H. Liu and M. Liu, \emph{A proof of Chv\'atal's conjecture via a sharp correlation inequality}, \href{https://arxiv.org/abs/2609.19123}{arXiv:2609.19123} (2026).
+\bibitem{lean} B. S. Ho and contributors, \emph{Lean formalization of Chv\'atal's conjecture}, \href{https://github.com/boonsuan/chvatal/tree/c19ed3aa}{boonsuan/chvatal, c19ed3aa}. The Walsh and kernel modules are adapted under the MIT license.
+\end{thebibliography}
+\end{document}

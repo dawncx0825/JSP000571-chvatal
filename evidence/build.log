@@ -1,0 +1,15 @@
+✔ [1064/1087] Built Challenge (1.9s)
+✔ [1291/1373] Built Chvatal.Fourier (2.1s)
+✔ [2488/2497] Built Chvatal.Family (1.7s)
+✔ [2489/2497] Built Chvatal.Bessel (2.8s)
+✔ [2490/2497] Built Chvatal.Auxiliary (2.2s)
+✔ [2491/2497] Built Chvatal.Kernel (2.2s)
+✔ [2492/2497] Built Chvatal.Matching (2.2s)
+✔ [2493/2497] Built Chvatal.Extension (2.1s)
+✔ [2494/2497] Built Solution (1.9s)
+ℹ [2496/2497] Built Audit (1.9s)
+info: Audit.lean:13:0: 'Erdos701.erdos_701' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:14:0: 'Erdos701.uniform_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:15:0: 'Erdos701.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:16:0: 'Chvatal.auxiliaryKernel_bessel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2497 jobs).
